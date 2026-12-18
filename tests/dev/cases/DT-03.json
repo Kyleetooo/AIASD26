@@ -1,0 +1,43 @@
+{
+  "id": "DT-03",
+  "category": "boundary",
+  "covers": [
+    "AC-4"
+  ],
+  "description": "No path: the only edge points from the target to the owned node (direction matters).",
+  "graph": {
+    "nodes": [
+      {
+        "id": "u1",
+        "type": "User",
+        "owned": true,
+        "target": false
+      },
+      {
+        "id": "DC01",
+        "type": "Computer",
+        "owned": false,
+        "target": true
+      }
+    ],
+    "edges": [
+      {
+        "source": "DC01",
+        "target": "u1",
+        "type": "AdminTo"
+      }
+    ]
+  },
+  "weights": "DEFAULT",
+  "calls": [
+    {
+      "params": {
+        "k": 3
+      },
+      "expect": {
+        "type": "ranking",
+        "paths": []
+      }
+    }
+  ]
+}

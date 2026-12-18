@@ -1,0 +1,12 @@
+{
+  "_comment": "FORMAT EXAMPLE ONLY - the numbers below are invented placeholders, never use them as results.",
+  "A": {
+    "implementation_min": 0,
+    "verification_min": 0,
+    "correction_min": 0,
+    "defects": [
+      {"id": "D1", "description": "what is wrong (root cause)", "failed_cases": ["ET-00"], "fix": "what was changed"}
+    ]
+  },
+  "B": {"implementation_min": 0, "verification_min": 0, "correction_min": 0, "defects": []}
+}

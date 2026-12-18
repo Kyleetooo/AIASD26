@@ -1,0 +1,15 @@
+{
+  "_comment": "Fill in by hand from your stopwatch/log. Times in minutes. Use real measurements only. 'defects' = list of distinct ROOT-CAUSE defects (one entry per root cause, even if several tests fail because of it).",
+  "A": {
+    "implementation_min": null,
+    "verification_min": null,
+    "correction_min": null,
+    "defects": null
+  },
+  "B": {
+    "implementation_min": null,
+    "verification_min": null,
+    "correction_min": null,
+    "defects": null
+  }
+}

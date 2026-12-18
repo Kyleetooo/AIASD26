@@ -1,0 +1,104 @@
+{
+  "id": "DT-02",
+  "category": "typical",
+  "covers": [
+    "AC-6",
+    "AC-7",
+    "AC-8",
+    "AC-9"
+  ],
+  "description": "Two owned nodes, two targets; one path passes through another owned node; fewer than k paths exist.",
+  "graph": {
+    "nodes": [
+      {
+        "id": "u1",
+        "type": "User",
+        "owned": true,
+        "target": false
+      },
+      {
+        "id": "u2",
+        "type": "User",
+        "owned": true,
+        "target": false
+      },
+      {
+        "id": "g1",
+        "type": "Group",
+        "owned": false,
+        "target": false
+      },
+      {
+        "id": "s1",
+        "type": "Computer",
+        "owned": false,
+        "target": true
+      },
+      {
+        "id": "s2",
+        "type": "Computer",
+        "owned": false,
+        "target": true
+      }
+    ],
+    "edges": [
+      {
+        "source": "u1",
+        "target": "g1",
+        "type": "MemberOf"
+      },
+      {
+        "source": "g1",
+        "target": "s1",
+        "type": "AdminTo"
+      },
+      {
+        "source": "u2",
+        "target": "s2",
+        "type": "CanRDP"
+      },
+      {
+        "source": "u2",
+        "target": "u1",
+        "type": "ForceChangePassword"
+      }
+    ]
+  },
+  "weights": "DEFAULT",
+  "calls": [
+    {
+      "params": {
+        "k": 5
+      },
+      "expect": {
+        "type": "ranking",
+        "paths": [
+          {
+            "nodes": [
+              "u2",
+              "s2"
+            ],
+            "score": 3.5
+          },
+          {
+            "nodes": [
+              "u1",
+              "g1",
+              "s1"
+            ],
+            "score": 4.0
+          },
+          {
+            "nodes": [
+              "u2",
+              "u1",
+              "g1",
+              "s1"
+            ],
+            "score": 6.5
+          }
+        ]
+      }
+    }
+  ]
+}

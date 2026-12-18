@@ -1,0 +1,87 @@
+{
+  "id": "DT-04",
+  "category": "boundary",
+  "covers": [
+    "AC-7"
+  ],
+  "description": "Equal scores and equal lengths: tie broken lexicographically by node-id sequence.",
+  "graph": {
+    "nodes": [
+      {
+        "id": "u1",
+        "type": "User",
+        "owned": true,
+        "target": false
+      },
+      {
+        "id": "a",
+        "type": "Group",
+        "owned": false,
+        "target": false
+      },
+      {
+        "id": "b",
+        "type": "Group",
+        "owned": false,
+        "target": false
+      },
+      {
+        "id": "DC01",
+        "type": "Computer",
+        "owned": false,
+        "target": true
+      }
+    ],
+    "edges": [
+      {
+        "source": "u1",
+        "target": "b",
+        "type": "MemberOf"
+      },
+      {
+        "source": "u1",
+        "target": "a",
+        "type": "MemberOf"
+      },
+      {
+        "source": "a",
+        "target": "DC01",
+        "type": "AdminTo"
+      },
+      {
+        "source": "b",
+        "target": "DC01",
+        "type": "AdminTo"
+      }
+    ]
+  },
+  "weights": "DEFAULT",
+  "calls": [
+    {
+      "params": {
+        "k": 2
+      },
+      "expect": {
+        "type": "ranking",
+        "paths": [
+          {
+            "nodes": [
+              "u1",
+              "a",
+              "DC01"
+            ],
+            "score": 4.0
+          },
+          {
+            "nodes": [
+              "u1",
+              "b",
+              "DC01"
+            ],
+            "score": 4.0
+          }
+        ]
+      }
+    }
+  ]
+}

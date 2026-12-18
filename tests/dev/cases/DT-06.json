@@ -1,0 +1,81 @@
+{
+  "id": "DT-06",
+  "category": "invalid",
+  "covers": [
+    "AC-10"
+  ],
+  "description": "Weight table lacks HasSession, which occurs in the graph.",
+  "graph": {
+    "nodes": [
+      {
+        "id": "u1",
+        "type": "User",
+        "owned": true,
+        "target": false
+      },
+      {
+        "id": "g1",
+        "type": "Group",
+        "owned": false,
+        "target": false
+      },
+      {
+        "id": "c1",
+        "type": "Computer",
+        "owned": false,
+        "target": false
+      },
+      {
+        "id": "DC01",
+        "type": "Computer",
+        "owned": false,
+        "target": true
+      }
+    ],
+    "edges": [
+      {
+        "source": "u1",
+        "target": "g1",
+        "type": "MemberOf"
+      },
+      {
+        "source": "g1",
+        "target": "DC01",
+        "type": "AdminTo"
+      },
+      {
+        "source": "u1",
+        "target": "DC01",
+        "type": "GenericAll"
+      },
+      {
+        "source": "u1",
+        "target": "c1",
+        "type": "HasSession"
+      },
+      {
+        "source": "c1",
+        "target": "DC01",
+        "type": "AdminTo"
+      }
+    ]
+  },
+  "weights": {
+    "MemberOf": 1,
+    "AdminTo": 2,
+    "CanRDP": 3,
+    "GenericAll": 4,
+    "ForceChangePassword": 2
+  },
+  "calls": [
+    {
+      "params": {
+        "k": 3
+      },
+      "expect": {
+        "type": "error",
+        "exception": "ValueError"
+      }
+    }
+  ]
+}

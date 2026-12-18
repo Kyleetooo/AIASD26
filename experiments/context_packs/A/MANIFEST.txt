@@ -1,0 +1,4 @@
+Experiment A
+prompt sha256: 5fd073accb097e1f48328d7488afab13fa5b081cb95feaaec3b6cebd0ed61159
+prompt characters: 2673
+files: none (task description only)

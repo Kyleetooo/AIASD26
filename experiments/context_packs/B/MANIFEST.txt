@@ -1,0 +1,19 @@
+Experiment B
+prompt sha256: 3a4f8c82498c8883fdae4e675c3d86c2dcb3a4c92df284327b0b04c42ea990d8
+prompt characters: 26151
+files:
+  - requirements.txt
+  - src/adpathrank/__init__.py
+  - src/adpathrank/errors.py
+  - src/adpathrank/models.py
+  - src/adpathrank/ingestion.py
+  - src/adpathrank/engine.py
+  - src/adpathrank/reporting.py
+  - tools/casekit.py
+  - tests/test_dev_rank_paths.py
+  - tests/dev/cases/DT-01.json
+  - tests/dev/cases/DT-02.json
+  - tests/dev/cases/DT-03.json
+  - tests/dev/cases/DT-04.json
+  - tests/dev/cases/DT-05.json
+  - tests/dev/cases/DT-06.json

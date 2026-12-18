@@ -72,3 +72,10 @@ different root causes unless one line of code explains them all.
 ## 8. Optional extension (not required, report separately)
 Because LLM output is stochastic, you may repeat each condition n = 3-5 times in fresh sessions and report the mean and range
 as supplementary data. The official A/B comparison remains the **first** run of each condition.
+
+## Freeze record (filled 2026-12-18)
+- Prototype tag: v0.1-prototype (commit fff8119)
+- Evaluation pack fingerprint (tools/hash_cases.py): 3735cfcc40254cafb82f6db57d37d52dcd47fc268395f03d1d4e80412fbf694f
+- Environment: Windows, Python 3.12.10, networkx 3.7
+- Session order (coin flip): B first, then A
+- AI tool and exact model/version (same in A and B): ______

@@ -1,0 +1,10 @@
+﻿PASS  ET-01  [typical]  
+PASS  ET-02  [typical]  
+PASS  ET-03  [boundary]  
+PASS  ET-04  [boundary]  
+PASS  ET-05  [invalid]  
+PASS  ET-06  [invalid]  
+PASS  ET-07  [boundary]  
+FAIL  ET-08  [boundary]  call 1: path #1: expected nodes ['s', 't'], got ['s', 'b', 't']; call 2: path #1: expected nodes ['s', 't'], got ['s', 'b', 't']
+
+B: 7/8 passed, TPR = 87.5%

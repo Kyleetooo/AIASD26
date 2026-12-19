@@ -1,0 +1,108 @@
+{
+  "label": "B",
+  "solution": "experiments\\B\\raw\\ranking.py",
+  "summary": {
+    "total": 8,
+    "passed": 7,
+    "failed": 1,
+    "tpr_percent": 87.5
+  },
+  "results": [
+    {
+      "id": "ET-01",
+      "category": "typical",
+      "covers": [
+        "AC-6",
+        "AC-7"
+      ],
+      "passed": true,
+      "details": [
+        "call 1: ok"
+      ]
+    },
+    {
+      "id": "ET-02",
+      "category": "typical",
+      "covers": [
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9"
+      ],
+      "passed": true,
+      "details": [
+        "call 1: ok"
+      ]
+    },
+    {
+      "id": "ET-03",
+      "category": "boundary",
+      "covers": [
+        "AC-9"
+      ],
+      "passed": true,
+      "details": [
+        "call 1: ok"
+      ]
+    },
+    {
+      "id": "ET-04",
+      "category": "boundary",
+      "covers": [
+        "AC-9"
+      ],
+      "passed": true,
+      "details": [
+        "call 1: ok",
+        "call 2: ok"
+      ]
+    },
+    {
+      "id": "ET-05",
+      "category": "invalid",
+      "covers": [
+        "AC-8"
+      ],
+      "passed": true,
+      "details": [
+        "call 1: ok"
+      ]
+    },
+    {
+      "id": "ET-06",
+      "category": "invalid",
+      "covers": [
+        "AC-10"
+      ],
+      "passed": true,
+      "details": [
+        "call 1: ok"
+      ]
+    },
+    {
+      "id": "ET-07",
+      "category": "boundary",
+      "covers": [
+        "AC-9"
+      ],
+      "passed": true,
+      "details": [
+        "call 1: ok"
+      ]
+    },
+    {
+      "id": "ET-08",
+      "category": "boundary",
+      "covers": [
+        "AC-6",
+        "AC-7",
+        "AC-8"
+      ],
+      "passed": false,
+      "details": [
+        "call 1: path #1: expected nodes ['s', 't'], got ['s', 'b', 't']",
+        "call 2: path #1: expected nodes ['s', 't'], got ['s', 'b', 't']"
+      ]
+    }
+  ]
+}

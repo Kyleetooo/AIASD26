@@ -1,30 +1,10 @@
-﻿python : Traceback (most recent call last):
-строка:2 знак:1
-+ python tools\run_cases.py --cases C:\Users\admin\private\eval_pack\ev ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-  File "C:\Users\admin\Downloads\adpathrank\tools\run_cases.py", line 67, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "C:\Users\admin\Downloads\adpathrank\tools\run_cases.py", line 46, in main
-    rank_paths = load_rank_paths(args.solution)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\admin\Downloads\adpathrank\tools\run_cases.py", line 31, in load_rank_paths
-    spec.loader.exec_module(module)
-  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "C:\Users\admin\Downloads\adpathrank\experiments\A\raw\solution.py", line 24, in <module>
-    @dataclass(frozen=True)
-     ^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\dataclasses.py", line 1265, in wrap
-    return _process_class(cls, init, repr, eq, order, unsafe_hash,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\dataclasses.py", line 983, in _process_class
-    and _is_type(type, cls, dataclasses, dataclasses.KW_ONLY,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\dataclasses.py", line 749, in _is_type
-    ns = sys.modules.get(cls.__module__).__dict__
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'NoneType' object has no attribute '__dict__'. Did you mean: '__dir__'?
+﻿PASS  ET-01  [typical]  
+PASS  ET-02  [typical]  
+PASS  ET-03  [boundary]  
+PASS  ET-04  [boundary]  
+PASS  ET-05  [invalid]  
+PASS  ET-06  [invalid]  
+PASS  ET-07  [boundary]  
+PASS  ET-08  [boundary]  
+
+A: 8/8 passed, TPR = 100.0%

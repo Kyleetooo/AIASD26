@@ -28,6 +28,7 @@ def load_rank_paths(solution: str | None):
     name = "solution_" + hashlib.sha1(str(path).encode()).hexdigest()[:8]
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module  # needed by @dataclass in loaded solutions
     spec.loader.exec_module(module)
     if not hasattr(module, "rank_paths"):
         raise SystemExit(f"{path} does not define rank_paths")

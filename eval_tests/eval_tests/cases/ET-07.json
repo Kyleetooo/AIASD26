@@ -1,0 +1,48 @@
+{
+  "id": "ET-07",
+  "category": "boundary",
+  "covers": [
+    "AC-9"
+  ],
+  "description": "Node is both owned and target; the only closed walk is not a simple path; zero-edge paths are excluded.",
+  "graph": {
+    "nodes": [
+      {
+        "id": "x",
+        "type": "User",
+        "owned": true,
+        "target": true
+      },
+      {
+        "id": "g",
+        "type": "Group",
+        "owned": false,
+        "target": false
+      }
+    ],
+    "edges": [
+      {
+        "source": "x",
+        "target": "g",
+        "type": "MemberOf"
+      },
+      {
+        "source": "g",
+        "target": "x",
+        "type": "MemberOf"
+      }
+    ]
+  },
+  "weights": "DEFAULT",
+  "calls": [
+    {
+      "params": {
+        "k": 3
+      },
+      "expect": {
+        "type": "ranking",
+        "paths": []
+      }
+    }
+  ]
+}

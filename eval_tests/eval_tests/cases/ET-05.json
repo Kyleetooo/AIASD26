@@ -1,0 +1,75 @@
+{
+  "id": "ET-05",
+  "category": "invalid",
+  "covers": [
+    "AC-8"
+  ],
+  "description": "k = 2.5 (not an integer) is invalid.",
+  "graph": {
+    "nodes": [
+      {
+        "id": "a",
+        "type": "User",
+        "owned": true,
+        "target": false
+      },
+      {
+        "id": "g",
+        "type": "Group",
+        "owned": false,
+        "target": false
+      },
+      {
+        "id": "da",
+        "type": "Group",
+        "owned": false,
+        "target": true
+      },
+      {
+        "id": "c",
+        "type": "Computer",
+        "owned": false,
+        "target": false
+      }
+    ],
+    "edges": [
+      {
+        "source": "a",
+        "target": "g",
+        "type": "MemberOf"
+      },
+      {
+        "source": "g",
+        "target": "da",
+        "type": "MemberOf"
+      },
+      {
+        "source": "a",
+        "target": "da",
+        "type": "GenericAll"
+      },
+      {
+        "source": "a",
+        "target": "c",
+        "type": "CanRDP"
+      },
+      {
+        "source": "c",
+        "target": "da",
+        "type": "AdminTo"
+      }
+    ]
+  },
+  "weights": "DEFAULT",
+  "calls": [
+    {
+      "params": {
+        "k": 2.5
+      },
+      "expect": {
+        "type": "error",
+        "exception": "ValueError"
+      }
+    }
+  ]
+}

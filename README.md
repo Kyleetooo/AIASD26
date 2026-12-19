@@ -15,7 +15,7 @@ flowchart LR
 | Component | Module | Status |
 |---|---|---|
 | Ingestion (load + validate JSON) | `src/adpathrank/ingestion.py` | implemented (Week 1) |
-| Graph & Path Engine | `src/adpathrank/engine.py` | `shortest_paths` implemented; `rank_paths` **intentionally unimplemented** until the experiment |
+| Graph & Path Engine | `src/adpathrank/engine.py` | `shortest_paths` and `rank_paths` implemented (`rank_paths` integrated from Experiment A) |
 | Reporting / CLI | `reporting.py`, `cli.py` | implemented (Week 1) |
 
 ## Quick start

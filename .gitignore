@@ -6,6 +6,5 @@ __pycache__/
 .vscode/
 # Evaluation tests must never reach any AI context. Keep them out of the working tree
 # until BOTH experiment sessions are finished, then remove this line and commit them.
-eval_tests/
 
 *.egg-info/

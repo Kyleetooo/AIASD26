@@ -1,0 +1,82 @@
+{
+  "id": "ET-06",
+  "category": "invalid",
+  "covers": [
+    "AC-10"
+  ],
+  "description": "Negative weight for GenericAll.",
+  "graph": {
+    "nodes": [
+      {
+        "id": "a",
+        "type": "User",
+        "owned": true,
+        "target": false
+      },
+      {
+        "id": "g",
+        "type": "Group",
+        "owned": false,
+        "target": false
+      },
+      {
+        "id": "da",
+        "type": "Group",
+        "owned": false,
+        "target": true
+      },
+      {
+        "id": "c",
+        "type": "Computer",
+        "owned": false,
+        "target": false
+      }
+    ],
+    "edges": [
+      {
+        "source": "a",
+        "target": "g",
+        "type": "MemberOf"
+      },
+      {
+        "source": "g",
+        "target": "da",
+        "type": "MemberOf"
+      },
+      {
+        "source": "a",
+        "target": "da",
+        "type": "GenericAll"
+      },
+      {
+        "source": "a",
+        "target": "c",
+        "type": "CanRDP"
+      },
+      {
+        "source": "c",
+        "target": "da",
+        "type": "AdminTo"
+      }
+    ]
+  },
+  "weights": {
+    "MemberOf": 1,
+    "AdminTo": 2,
+    "HasSession": 3,
+    "CanRDP": 3,
+    "GenericAll": -4,
+    "ForceChangePassword": 2
+  },
+  "calls": [
+    {
+      "params": {
+        "k": 3
+      },
+      "expect": {
+        "type": "error",
+        "exception": "ValueError"
+      }
+    }
+  ]
+}

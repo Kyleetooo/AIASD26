@@ -30,5 +30,7 @@ def test_cli_invalid_input_exit_code(tmp_path, capsys):
     assert main([str(bad)]) == 2
 
 
-def test_cli_ranked_not_implemented_yet(tmp_path):
-    assert main([graph_file(tmp_path), "--mode", "ranked"]) == 3
+def test_cli_ranked_mode(tmp_path, capsys):
+    assert main([graph_file(tmp_path), "--mode", "ranked", "-k", "3"]) == 0
+    out = capsys.readouterr().out
+    assert out.startswith("1. u1 -[MemberOf]-> g1") and "score=4" in out

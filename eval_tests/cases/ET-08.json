@@ -1,0 +1,140 @@
+{
+  "id": "ET-08",
+  "category": "boundary",
+  "covers": [
+    "AC-6",
+    "AC-7",
+    "AC-8"
+  ],
+  "description": "Non-integer weights, length_penalty=0.1. Three paths tie at exactly 1.1: one 1-edge and two 2-edge. Order must be: fewer edges first, then lexicographic. The two 2-edge sums differ by float noise (1.1 vs 1.0999999999999999) in the opposite direction of the lexicographic order, so a comparison without tolerance gives a wrong order. Edges are listed in non-sorted order. Call 2 cuts the tie with k=2.",
+  "graph": {
+    "nodes": [
+      {
+        "id": "s",
+        "type": "User",
+        "owned": true,
+        "target": false
+      },
+      {
+        "id": "a",
+        "type": "Group",
+        "owned": false,
+        "target": false
+      },
+      {
+        "id": "b",
+        "type": "Group",
+        "owned": false,
+        "target": false
+      },
+      {
+        "id": "t",
+        "type": "Computer",
+        "owned": false,
+        "target": true
+      }
+    ],
+    "edges": [
+      {
+        "source": "s",
+        "target": "b",
+        "type": "CanRDP"
+      },
+      {
+        "source": "b",
+        "target": "t",
+        "type": "ForceChangePassword"
+      },
+      {
+        "source": "s",
+        "target": "t",
+        "type": "MemberOf"
+      },
+      {
+        "source": "a",
+        "target": "b",
+        "type": "AdminTo"
+      },
+      {
+        "source": "s",
+        "target": "a",
+        "type": "GenericAll"
+      },
+      {
+        "source": "a",
+        "target": "t",
+        "type": "HasSession"
+      }
+    ]
+  },
+  "weights": {
+    "MemberOf": 1.0,
+    "AdminTo": 0.2,
+    "HasSession": 0.5,
+    "CanRDP": 0.3,
+    "GenericAll": 0.4,
+    "ForceChangePassword": 0.6
+  },
+  "calls": [
+    {
+      "params": {
+        "k": 3,
+        "length_penalty": 0.1
+      },
+      "expect": {
+        "type": "ranking",
+        "paths": [
+          {
+            "nodes": [
+              "s",
+              "t"
+            ],
+            "score": 1.1
+          },
+          {
+            "nodes": [
+              "s",
+              "a",
+              "t"
+            ],
+            "score": 1.1
+          },
+          {
+            "nodes": [
+              "s",
+              "b",
+              "t"
+            ],
+            "score": 1.1
+          }
+        ]
+      }
+    },
+    {
+      "params": {
+        "k": 2,
+        "length_penalty": 0.1
+      },
+      "expect": {
+        "type": "ranking",
+        "paths": [
+          {
+            "nodes": [
+              "s",
+              "t"
+            ],
+            "score": 1.1
+          },
+          {
+            "nodes": [
+              "s",
+              "a",
+              "t"
+            ],
+            "score": 1.1
+          }
+        ]
+      }
+    }
+  ]
+}

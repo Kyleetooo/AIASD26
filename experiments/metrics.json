@@ -1,15 +1,6 @@
 {
-  "_comment": "Fill in by hand from your stopwatch/log. Times in minutes. Use real measurements only. 'defects' = list of distinct ROOT-CAUSE defects (one entry per root cause, even if several tests fail because of it).",
-  "A": {
-    "implementation_min": null,
-    "verification_min": null,
-    "correction_min": null,
-    "defects": null
-  },
-  "B": {
-    "implementation_min": null,
-    "verification_min": null,
-    "correction_min": null,
-    "defects": null
-  }
+  "A": {"implementation_min": 2.07, "verification_min": 326.08, "correction_min": 0,
+        "defects": []},
+  "B": {"implementation_min": 5.25, "verification_min": 3.02, "correction_min": 0.02,
+        "defects": [{"id": "D1", "description": "Tie tolerance 1e-9 is not applied: candidates are sorted by the raw float score, so paths with equal score up to float noise are ordered by the noise instead of by edge count and node ids", "failed_cases": ["ET-08"], "fix": "sort key uses round(score, 9)"}]}
 }
